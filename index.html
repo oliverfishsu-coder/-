@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nihongo Flashcards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+JP:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="icon-button" id="menuButton" aria-label="開啟選單">
+          <span></span><span></span><span></span>
+        </button>
+        <h1>Nihongo!</h1>
+        <button class="avatar" id="avatarButton" aria-label="帳戶">ゆ</button>
+      </header>
+
+      <main>
+        <section class="study-view" id="studyView" aria-label="單字學習區">
+          <div class="level-row">
+            <button class="level-pill" id="levelButton">初級 <span>⌄</span></button>
+            <span class="progress-text" id="progressText">1 / 8</span>
+          </div>
+
+          <div class="progress-track" aria-label="學習進度">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="card-stage">
+            <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="翻轉單字卡">
+              <div class="card-face card-front">
+                <div class="card-top">
+                  <span class="word-type" id="wordType">名詞</span>
+                  <button class="sound-button" id="soundButton" aria-label="播放發音">♪</button>
+                </div>
+                <div class="word-main">
+                  <p class="word-jp" id="wordJp">猫</p>
+                  <p class="word-reading" id="wordReading">ねこ</p>
+                </div>
+                <p class="flip-hint">點擊卡片查看翻譯</p>
+              </div>
+
+              <div class="card-face card-back">
+                <div class="card-top">
+                  <span class="word-type" id="backWordType">名詞</span>
+                  <button class="sound-button" id="backSoundButton" aria-label="播放發音">♪</button>
+                </div>
+                <div class="translation-wrap">
+                  <div class="card-image" id="cardImage" aria-label="單字圖片"></div>
+                  <div class="translation">
+                    <span class="translation-label">中文意思</span>
+                    <h2 id="wordTranslation">貓</h2>
+                  </div>
+                </div>
+                <div class="word-details">
+                  <div class="detail-row">
+                    <span class="detail-icon">📖</span>
+                    <div>
+                      <span class="detail-label">造詞</span>
+                      <p id="wordEtymology">ネコ科の動物。かわいい。</p>
+                    </div>
+                  </div>
+                  <div class="detail-row">
+                    <span class="detail-icon">💬</span>
+                    <div>
+                      <span class="detail-label">例句</span>
+                      <p id="wordExample">猫が窓辺で寝ています。</p>
+                      <p class="example-translation" id="exampleTranslation">貓正在窗邊睡覺。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="doodle doodle-left">✿</div>
+            <div class="doodle doodle-right">☁</div>
+          </div>
+
+          <div class="controls">
+            <button class="nav-button" id="previousButton" aria-label="上一個單字">‹</button>
+            <button class="remember-button" id="rememberButton">
+              <span>✓</span> 我記得了
+            </button>
+            <button class="nav-button" id="nextButton" aria-label="下一個單字">›</button>
+          </div>
+        </section>
+
+        <button class="manage-button" id="manageButton">
+          <span>＋</span> 管理單字
+        </button>
+      </main>
+    </div>
+
+    <aside class="side-panel" id="sidePanel" aria-label="管理單字" aria-hidden="true">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">MY WORDS</p>
+          <h2>管理單字</h2>
+        </div>
+        <button class="close-button" id="closePanel" aria-label="關閉">×</button>
+      </div>
+
+      <form id="wordForm">
+        <label>
+          日文單字
+          <div class="word-input-row">
+            <input id="jpInput" type="text" placeholder="例如：猫" required />
+            <button type="button" class="auto-button" id="autoFillButton">
+              ✦ 自動填入
+            </button>
+          </div>
+        </label>
+
+        <div class="form-grid">
+          <label>
+            讀音
+            <input id="readingInput" type="text" placeholder="ねこ" />
+          </label>
+          <label>
+            詞性
+            <input id="typeInput" type="text" placeholder="名詞" />
+          </label>
+        </div>
+
+        <label>
+          中文翻譯
+          <input id="translationInput" type="text" placeholder="貓" />
+        </label>
+
+        <label>
+          造詞
+          <textarea id="etymologyInput" rows="2" placeholder="補充由來或記憶方法"></textarea>
+        </label>
+
+        <label>
+          圖片網址
+          <input id="imageInput" type="url" placeholder="https://..." />
+        </label>
+        <div class="image-preview" id="imagePreview">
+          <span>圖片預覽</span>
+        </div>
+
+        <label>
+          日文例句
+          <input id="exampleInput" type="text" placeholder="猫が窓辺で寝ています。" />
+        </label>
+
+        <label>
+          例句翻譯
+          <input id="exampleTranslationInput" type="text" placeholder="貓正在窗邊睡覺。" />
+        </label>
+
+        <button type="submit" class="save-button">儲存單字</button>
+        <p class="api-status" id="apiStatus" role="status"></p>
+      </form>
+
+      <div class="word-list-head">
+        <h3>單字列表</h3>
+        <span id="wordCount">8 words</span>
+      </div>
+      <div class="word-list" id="wordList"></div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
